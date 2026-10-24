@@ -40,3 +40,5 @@ jobs:
           name: v1102-spotify-loader
           path: logs/v1102-spotify-loader*.json
           retention-days: 7
+
+# Require the protocol closed event after a clean quit.
