@@ -1,0 +1,85 @@
+name: Verify and publish reconstructed 2.5.3 source
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'source-rebuild-publisher/v2.5.3/**'
+      - '.github/workflows/source-2.5.3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reconstructed-source-2.5.3
+  cancel-in-progress: false
+jobs:
+  verify-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NXT_SOURCE_DIR: ${{ github.workspace }}/source-check
+      CARGO_BUILD_JOBS: '2'
+      NXT_JOBS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Fetch retained dependency source blobs
+        run: git fetch --depth=1 origin source-v1.9.7.7
+      - name: Materialize and hash-check every source file
+        run: python3 source-rebuild-publisher/v2.5.3/rebuild_source.py restore "$NXT_SOURCE_DIR"
+      - name: Install host build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libasound2-dev protobuf-compiler libegl1-mesa-dev libgles2-mesa-dev
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.2'
+          cache: false
+      - name: Install pinned Rust compiler
+        run: rustup toolchain install 1.90.0 --profile minimal --target aarch64-unknown-linux-gnu
+      - name: Host production code and shader checks
+        working-directory: ${{ env.NXT_SOURCE_DIR }}
+        run: |
+          make test-host
+          make shaders
+      - name: Rust backend host unit tests
+        working-directory: ${{ env.NXT_SOURCE_DIR }}
+        run: cargo +1.90.0 test --locked --manifest-path spotify/backend/Cargo.toml
+      - name: Download and verify pinned ARM64 SDK
+        working-directory: ${{ env.NXT_SOURCE_DIR }}
+        run: make sdk
+      - name: Clean build all three C frontends
+        working-directory: ${{ env.NXT_SOURCE_DIR }}
+        run: make all-roms
+      - name: Rust Spotify backend ARM64 cross-build
+        working-directory: ${{ env.NXT_SOURCE_DIR }}
+        run: make spotify
+      - name: Go MV worker tests and ARM64 build
+        working-directory: ${{ env.NXT_SOURCE_DIR }}/video/worker
+        env:
+          CGO_ENABLED: '0'
+          GOTOOLCHAIN: local
+        run: |
+          go test -count=1 ./...
+          GOOS=linux GOARCH=arm64 go build -buildvcs=false -trimpath -ldflags='-s -w' -o ../../upstream/bin/tg5040/nxt-mv-worker .
+      - name: Verify ARM64 outputs and write build report
+        run: python3 source-rebuild-publisher/v2.5.3/rebuild_source.py validate "$NXT_SOURCE_DIR"
+      - name: Publish source branch and source assets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 source-rebuild-publisher/v2.5.3/rebuild_source.py publish "$NXT_SOURCE_DIR" --out "$RUNNER_TEMP/source-output"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: SourceBuild-ARM64-needs-device-test
+          retention-days: 14
+          path: |
+            source-check/stock/bin/tg5040/musicplayer.elf
+            source-check/nxredux/bin/tg5040/musicplayer.elf
+            source-check/upstream/bin/tg5040/musicplayer.elf
+            source-check/upstream/bin/tg5040/nxt-spotify-backend
+            source-check/upstream/bin/tg5040/nxt-mv-worker
+            source-check/BUILD_VALIDATION_2.5.3.json
