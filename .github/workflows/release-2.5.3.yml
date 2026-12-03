@@ -1,0 +1,34 @@
+name: Publish checked NXT Retro Music 2.5.3 assets
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/v2.5.3/**'
+      - '.github/workflows/release-2.5.3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-nxt-music-2.5.3
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    container: python:3.12-bookworm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin the archive compression runtime
+        run: |
+          curl --fail --location --retry 2 https://github.com/madler/zlib/archive/da607da739fa6047df13e66a2af6b8bec7c2a498.tar.gz -o /tmp/nxt-zlib.tar.gz
+          mkdir /tmp/nxt-zlib-source
+          tar -xzf /tmp/nxt-zlib.tar.gz -C /tmp/nxt-zlib-source --strip-components=1
+          cd /tmp/nxt-zlib-source
+          ./configure --prefix="$RUNNER_TEMP/nxt-zlib"
+          make -j2
+          make install
+      - name: Restore verified archives and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LD_LIBRARY_PATH: ${{ runner.temp }}/nxt-zlib/lib
+        run: python releases/v2.5.3/publish_assets.py releases/v2.5.3/checked-assets.zip release-output publish
