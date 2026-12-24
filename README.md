@@ -2,10 +2,10 @@
 
 [English](#english) · [Tiếng Việt](#tieng-viet)
 
-> **Bản mới nhất: 2.6.1** cho ROM Stock trên Brick Pro và Smart Pro S · [Tải về](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
+> **Bản mới nhất: 2.7** cho ROM Stock trên Brick Pro và Smart Pro S · [Tải về](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
 > Bản sau cập nhật qua Chợ ứng dụng của [NXT Retro Launcher](https://github.com/SpringThong/NXT-Retro-Launcher/releases/latest). NX Redux và NextUI dừng ở bản [2.5.3](https://github.com/SpringThong/NXT-Retro-Music/releases/tag/v2.5.3).
 >
-> **Latest: 2.6.1** for the Stock ROM on Brick Pro and Smart Pro S · [Download](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
+> **Latest: 2.7** for the Stock ROM on Brick Pro and Smart Pro S · [Download](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
 > Later versions come through the app store of [NXT Retro Launcher](https://github.com/SpringThong/NXT-Retro-Launcher/releases/latest). NX Redux and NextUI stay at [2.5.3](https://github.com/SpringThong/NXT-Retro-Music/releases/tag/v2.5.3). The guide below was written for 1.9.7.7; some parts have changed since.
 
 <a id="english"></a>
@@ -376,9 +376,8 @@ Playback streams supported files rather than requiring a complete offline downlo
 ### SoundCloud, radio, podcasts and download helper
 
 - **SoundCloud:** search public tracks/playlists and use playable suggestions without entering a SoundCloud API key. Access restrictions, previews, private or subscription-only tracks remain restricted. The v1.9.7.6 public-track playback fix is retained.
-- **Radio:** browse/listen to internet stations through the radio module.
 - **Podcasts:** browse subscriptions/episodes through the podcast module.
-- **YouTube audio download helper:** the source snapshot also includes a separate download/search/queue module using yt-dlp. It is not an authenticated YouTube Music library integration; availability depends on the helper and source site. Use permitted content.
+- **YouTube Music (since 2.7, Stock ROM):** charts, new songs, albums, artists and search without an account; sign in with a code on your phone for your own page, playlists and liked songs. Songs can be saved to the card one by one. Availability depends on YouTube. Use permitted content.
 
 ## Power, performance and screen-off controls
 
@@ -855,9 +854,8 @@ App stream file được hỗ trợ, không bắt tải xong toàn bộ để ng
 ### SoundCloud, radio, podcast và công cụ tải
 
 - **SoundCloud:** tìm bài/playlist công khai và nhạc gợi ý có thể phát, không cần nhập API key SoundCloud. Các hạn chế với bài riêng tư, preview hoặc thuê bao vẫn còn hiệu lực. Giữ bản sửa nhạc công khai từ v1.9.7.6.
-- **Radio:** duyệt và nghe đài internet qua module radio.
 - **Podcast:** duyệt đăng ký và các tập qua module podcast.
-- **Công cụ tải âm thanh YouTube:** source này còn có module tìm/tải/hàng đợi riêng dùng yt-dlp. Đây không phải tích hợp thư viện tài khoản YouTube Music; khả năng hoạt động phụ thuộc helper và nguồn. Sử dụng nội dung được phép tải.
+- **YouTube Music (từ 2.7, ROM Stock):** bảng xếp hạng, nhạc mới, album, nghệ sĩ và tìm kiếm không cần tài khoản; đăng nhập bằng mã trên điện thoại để có trang riêng, danh sách phát và bài đã thích. Tải từng bài về thẻ. Khả năng hoạt động phụ thuộc YouTube. Sử dụng nội dung được phép tải.
 
 ## Hiệu năng, pin và thao tác khi tắt màn hình
 
