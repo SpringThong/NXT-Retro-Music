@@ -2,10 +2,10 @@
 
 [English](#english) · [Tiếng Việt](#tieng-viet)
 
-> **Bản mới nhất: 2.6** cho ROM Stock trên Brick Pro và Smart Pro S · [Tải về](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
+> **Bản mới nhất: 2.6.1** cho ROM Stock trên Brick Pro và Smart Pro S · [Tải về](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
 > Bản sau cập nhật qua Chợ ứng dụng của [NXT Retro Launcher](https://github.com/SpringThong/NXT-Retro-Launcher/releases/latest). NX Redux và NextUI dừng ở bản [2.5.3](https://github.com/SpringThong/NXT-Retro-Music/releases/tag/v2.5.3).
 >
-> **Latest: 2.6** for the Stock ROM on Brick Pro and Smart Pro S · [Download](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
+> **Latest: 2.6.1** for the Stock ROM on Brick Pro and Smart Pro S · [Download](https://github.com/SpringThong/NXT-Retro-Music/releases/latest)
 > Later versions come through the app store of [NXT Retro Launcher](https://github.com/SpringThong/NXT-Retro-Launcher/releases/latest). NX Redux and NextUI stay at [2.5.3](https://github.com/SpringThong/NXT-Retro-Music/releases/tag/v2.5.3). The guide below was written for 1.9.7.7; some parts have changed since.
 
 <a id="english"></a>
